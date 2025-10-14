@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://egyv4ithmrrg"]
+
+[ext_resource type="Texture2D" uid="uid://bidpnhp3yvcg5" path="res://live-edge-wood_2600x.jpg" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bmfhkg2nut0ch" path="res://player.tscn" id="2_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1627, 47)
+
+[node name="main" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(166.5, 13.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(162.00002, 22.750015)
+scale = Vector2(0.6369231, 0.053461563)
+texture = ExtResource("1_0xm2m")
+
+[node name="player" parent="." instance=ExtResource("2_h2yge")]
+position = Vector2(-51, -62)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
